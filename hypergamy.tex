@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Marital Accounting}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $\textstyle\sum\Delta=0$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\W}{\mathcal{W}}
+
+\title{\vspace{-1.2cm}\Large On the Conservation of Hypergamy: A Noether Theorem for the Marriage Market, and a Proof That It Is Mathematically Impossible for Everyone to Marry Up}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent We prove that hypergamy is a conserved quantity. In any marriage market and under any matching, the status gains of everyone who marries up are exactly cancelled by the status losses of everyone who marries down, so it is mathematically impossible for everyone to marry up. When preferences follow a common status score, the unique stable matching pairs rank $i$ with rank $i$, and nobody marries up on average. We then add self-enhancement: everyone believes they are $\delta$ above their true status. In any matching the average person then believes they married down by exactly $\delta$, and in the stable matching the fraction who believe they married down tends to $100\%$. With ten percentile points of vanity, $95.7\%$ of a town of 100 couples believe they settled. If women marry up, men marry down by exactly the same amount, and both sexes can be shown survey data proving they are the ones who settled.
+\end{abstract}
+
+\section{Conservation}
+
+\begin{definition}[Marriage market]\label{def:market}
+A market has a set $\M$ of men and a set $\W$ of women. Each person $i$ has a status $s_i\in\mathbb{R}$. A \emph{matching} $\mu$ pairs each person with at most one person of the other sex; a person left unmatched is \emph{self-partnered}, $\mu(i)=i$. The \emph{hypergamy} of person $i$ is
+\[
+  \Delta_i \;=\; s_{\mu(i)}-s_i,
+\]
+so $\Delta_i>0$ means $i$ married up, $\Delta_i<0$ that $i$ married down, and singles have $\Delta_i=0$.
+\end{definition}
+
+\begin{theorem}[Conservation of hypergamy]\label{thm:noether}
+For every market and every matching $\mu$,
+\[
+  \sum_{i\in\M\cup\W}\Delta_i \;=\; 0 .
+\]
+Moreover, within every couple $\{m,w\}$, $\Delta_w=-\Delta_m$. Consequently:
+\begin{enumerate}\itemsep0pt
+  \item it is impossible for everyone to marry up: if anyone marries up, someone marries down;
+  \item for everyone who marries up by $x$, their partner marries down by exactly $x$;
+  \item total female hypergamy equals total male hypogamy, $\sum_{w\in\W}\Delta_w=-\sum_{m\in\M}\Delta_m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For a couple, $\Delta_m+\Delta_w=(s_w-s_m)+(s_m-s_w)=0$. Singles contribute $0$. Summing over couples and singles gives $0$. If every $\Delta_i$ were positive the sum would be positive, which proves (1); (2) is the couple identity; (3) is the sum split by sex, since every couple contains one of each.
+\end{proof}
+
+\begin{remark}
+Noether's theorem associates a conserved quantity with every symmetry of a system \cite{noether1918}. Here the symmetry is that a marriage looks the same when viewed from the other side of the bed. We refer to Theorem~\ref{thm:noether} as the Noether theorem of dating because ``each couple contains two people'' did not get past the internal review.
+\end{remark}
+
+\begin{corollary}[Hypergamy is zero-sum]\label{cor:zerosum}
+Let $\mu$ and $\mu'$ be any two matchings of the same market. Then $\sum_i(\Delta'_i-\Delta_i)=0$. Any rearrangement of who marries whom that raises the hypergamy of some people lowers the hypergamy of others by exactly the same total. Trading up is a transfer, not growth.
+\end{corollary}
+
+\section{Stable Matching Is Perfectly Assortative}
+
+Suppose now that everyone agrees on who is a catch. Each man ranks women by status and each woman ranks men by status, higher preferred, and all statuses are distinct. A matching is \emph{stable} if no man and woman both prefer each other to their current situation, with being single ranked last \cite{gale1962}.
+
+\begin{theorem}[Rank $i$ marries rank $i$]\label{thm:assort}
+Let $|\M|=|\W|=n$, and label people so that $s_{m_1}>\dots>s_{m_n}$ and $s_{w_1}>\dots>s_{w_n}$. The unique stable matching is $\mu^\star(m_k)=w_k$ for $k=1,\dots,n$.
+\end{theorem}
+
+\begin{proof}
+By induction on $n$; the case $n=0$ is empty. In any matching where $m_1$ and $w_1$ are not together, each of them is either single or with someone of lower status, so each prefers the other and they block. Hence every stable matching pairs $m_1$ with $w_1$. A blocking pair in the remaining market of $n-1$ men and women is also a blocking pair in the full market, and $m_1,w_1$ are each other's first choice and block with no one, so the rest of a matching is stable exactly when it is stable in the smaller market. By induction its unique stable matching is $m_k\leftrightarrow w_k$ for $k\ge2$.
+\end{proof}
+
+\noindent Deferred acceptance \cite{gale1962} finds $\mu^\star$ in one round when men propose: every man proposes to $w_1$, who keeps $m_1$, and so on down. This is the theoretical counterpart of positive assortative mating in the frictionless marriage market of \cite{becker1973}; see \cite{roth1990} for the general theory.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  man/.style={circle,draw,thick,minimum size=0.82cm,fill=blue!6,font=\sffamily\small},
+  wom/.style={circle,draw,thick,minimum size=0.82cm,fill=red!6,font=\sffamily\small},
+  ed/.style={thick,gray!70},
+  bl/.style={very thick,dashed,red!70!black},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+  \begin{scope}
+    \node[font=\footnotesize\bfseries] at (1.4,0.15) {unstable};
+    \foreach \i in {1,...,4}{
+      \node[man] (a\i) at (0,-1.0*\i) {$m_\i$};
+      \node[wom] (b\i) at (2.8,-1.0*\i) {$w_\i$};}
+    \draw[ed] (a1)--(b2); \draw[ed] (a2)--(b1);
+    \draw[ed] (a3)--(b3); \draw[ed] (a4)--(b4);
+    \draw[bl] (a1) to[bend left=28] node[lab,above,pos=0.5]{blocking pair} (b1);
+  \end{scope}
+  \begin{scope}[xshift=6.2cm]
+    \node[font=\footnotesize\bfseries] at (1.4,0.15) {stable};
+    \foreach \i/\sm/\sw in {1/.82/.90,2/.61/.55,3/.44/.47,4/.20/.15}{
+      \node[man] (c\i) at (0,-1.0*\i) {$m_\i$};
+      \node[wom] (d\i) at (2.8,-1.0*\i) {$w_\i$};
+      \node[font=\scriptsize,anchor=east] at ($(c\i.west)+(-0.05,0)$) {$\sm$};
+      \node[font=\scriptsize,anchor=west] at ($(d\i.east)+(0.05,0)$) {$\sw$};
+      \draw[ed] (c\i)--(d\i);}
+  \end{scope}
+  \node[font=\footnotesize,align=center] at (4.5,-5.0) {left: $m_1$ and $w_1$ prefer each other to their partners \quad right: rank $k$ marries rank $k$};
+\end{tikzpicture}
+\caption{Matchings of four men and four women ranked by status, highest at the top. In any matching that separates the two top-ranked people, they form a blocking pair (left). The unique stable matching is perfectly assortative (right; statuses as percentiles). In the right panel $m_1$ and $m_3$ married up and $m_2$ and $m_4$ married down, by amounts that cancel exactly against their wives' (Theorem~\ref{thm:noether}).}
+\label{fig:assort}
+\end{figure}
+
+\begin{corollary}[Nobody marries up on average]\label{cor:zeromean}
+If the $2n$ statuses are independent draws from one continuous distribution, then in $\mu^\star$ every person has $\mathbb{E}[\Delta_i]=0$, and $\Delta_i$ is symmetric about zero.
+\end{corollary}
+
+\begin{proof}
+The $k$-th man and $k$-th woman have statuses equal to the $k$-th order statistics of two independent samples of the same size from the same distribution. These are independent and identically distributed, so their difference is symmetric about zero.
+\end{proof}
+
+\section{Everyone Married Down}
+
+Theorem~\ref{thm:noether} constrains true statuses. People do not observe true statuses; they observe their own, generously. The better-than-average effect is among the most replicated findings in social psychology: $93\%$ of an American sample placed themselves above the median in driving skill \cite{svenson1981}, people rate themselves above average on most desirable traits \cite{alicke1985}, and they pick an attractiveness-enhanced photograph of their own face as the real one \cite{epley2008}.
+
+\begin{definition}[Self-enhancement]
+Each person perceives their own status as $s_i+\delta$, with $\delta>0$, and their partner's correctly. Perceived hypergamy is $\tilde\Delta_i=s_{\mu(i)}-(s_i+\delta)=\Delta_i-\delta$ for every matched person. Person $i$ \emph{believes they settled} if $\tilde\Delta_i<0$.
+\end{definition}
+
+\begin{theorem}[Everyone married down]\label{thm:settled}
+Let everyone be matched.
+\begin{enumerate}\itemsep0pt
+  \item In every matching the average perceived hypergamy is exactly $-\delta$.
+  \item Let the $2n$ statuses be independent uniform draws on $[0,1]$ (percentiles), and let $\varphi_n(\delta)$ be the expected fraction of people who believe they settled in the stable matching $\mu^\star$. Then
+  \[
+    \tfrac12\;<\;\varphi_n(\delta)\;\le\;1,\qquad
+    \varphi_n(\delta)\;\ge\;1-\frac{1}{4(n+2)\,\delta^{2}},
+  \]
+  so $\varphi_n(\delta)\to1$ as $n\to\infty$ for every $\delta>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Average $\tilde\Delta_i=\Delta_i-\delta$ and use $\sum_i\Delta_i=0$. (2) Person $i$ believes they settled iff $\Delta_i<\delta$. By Corollary~\ref{cor:zeromean}, $\Delta_i$ is continuous and symmetric about $0$, so $\Pr(\Delta_i<\delta)=\tfrac12+\Pr(0\le\Delta_i<\delta)>\tfrac12$. The $k$-th order statistic of $n$ uniforms is $\mathrm{Beta}(k,n-k+1)$, with variance $k(n-k+1)/[(n+1)^2(n+2)]\le 1/[4(n+2)]$, so $\mathrm{Var}(\Delta_i)\le 1/[2(n+2)]$. By Chebyshev's inequality and symmetry, $\Pr(\Delta_i\ge\delta)=\tfrac12\Pr(|\Delta_i|\ge\delta)\le \mathrm{Var}(\Delta_i)/(2\delta^2)\le 1/[4(n+2)\delta^2]$. Average over $i$.
+\end{proof}
+
+\noindent In words: the matching is fair, nobody married up on average, and almost everyone is sure they settled. A market in which everyone believes they married down is not evidence of a shortage of good partners. It is what a perfectly efficient market looks like from the inside.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.9cm,
+  xmin=0, xmax=0.25, ymin=0.4, ymax=1.02,
+  xlabel={self-enhancement $\delta$ (percentile points $/100$)}, ylabel={fraction who believe they settled},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  xtick={0,0.05,0.1,0.15,0.2,0.25},
+  scaled x ticks=false, x tick label style={/pgf/number format/fixed},
+  legend style={font=\footnotesize,draw=none,at={(0.5,1.04)},anchor=south,legend columns=4,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
+  \addplot[very thick,red!70!black] coordinates {(0.0000,0.5000) (0.0125,0.7752) (0.0250,0.9208) (0.0375,0.9787) (0.0500,0.9967) (0.0625,0.9997) (0.0750,1.0000) (0.1,1.0) (0.25,1.0)};
+  \addlegendentry{$n=1000$ couples}
+  \addplot[very thick,orange!80!black] coordinates {(0.0000,0.5000) (0.0125,0.6042) (0.0250,0.6934) (0.0375,0.7661) (0.0500,0.8249) (0.0625,0.8719) (0.0750,0.9085) (0.0875,0.9367) (0.1000,0.9574) (0.1125,0.9719) (0.1250,0.9817) (0.1375,0.9887) (0.1500,0.9930) (0.1625,0.9957) (0.1750,0.9975) (0.1875,0.9986) (0.2000,0.9992) (0.2125,0.9996) (0.2250,0.9998) (0.2375,0.9999) (0.2500,1.0000)};
+  \addlegendentry{$n=100$}
+  \addplot[very thick,blue!60!black] coordinates {(0.0000,0.5000) (0.0125,0.5485) (0.0250,0.5938) (0.0375,0.6359) (0.0500,0.6747) (0.0625,0.7106) (0.0750,0.7434) (0.0875,0.7741) (0.1000,0.8017) (0.1125,0.8270) (0.1250,0.8495) (0.1375,0.8694) (0.1500,0.8878) (0.1625,0.9043) (0.1750,0.9186) (0.1875,0.9310) (0.2000,0.9418) (0.2125,0.9514) (0.2250,0.9598) (0.2375,0.9669) (0.2500,0.9730)};
+  \addlegendentry{$n=20$}
+  \addplot[very thick,gray] coordinates {(0.0000,0.5000) (0.0125,0.5248) (0.0250,0.5493) (0.0375,0.5728) (0.0500,0.5956) (0.0625,0.6171) (0.0750,0.6380) (0.0875,0.6583) (0.1000,0.6778) (0.1125,0.6963) (0.1250,0.7148) (0.1375,0.7323) (0.1500,0.7486) (0.1625,0.7643) (0.1750,0.7796) (0.1875,0.7940) (0.2000,0.8081) (0.2125,0.8218) (0.2250,0.8345) (0.2375,0.8464) (0.2500,0.8578)};
+  \addlegendentry{$n=5$}
+  \addplot[thick,dashed,black,domain=0:0.25,forget plot] {0.5};
+  \node[font=\scriptsize,anchor=north east] at (axis cs:0.248,0.493) {without vanity everyone would be at $\tfrac12$};
+  \fill[orange!80!black] (axis cs:0.1,0.9574) circle (2.2pt);
+  \node[font=\scriptsize,anchor=north west] at (axis cs:0.102,0.95) {$95.7\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Expected fraction $\varphi_n(\delta)$ of people who believe they married down in the stable matching of $n$ couples with uniform statuses (Theorem~\ref{thm:settled}; Monte Carlo, $2\times10^5$ simulated couples per curve). At $\delta=0$ exactly half settled and half married up. Any vanity at all pushes the fraction toward one, faster in bigger markets.}
+\label{fig:settled}
+\end{figure}
+
+\paragraph{Calibration.} The following numbers are illustrative. Measure status in percentiles. If every person adds $\delta$ to their own percentile, the share who place themselves above the median is $\tfrac12+\delta$, so Svenson's $93\%$ implies $\delta=0.43$ \cite{svenson1981}. At that level of vanity, about $96\%$ of a village of five couples believe they settled, and in a town of 100 couples Theorem~\ref{thm:settled} guarantees at least $98.7\%$ (in simulation, all of them). We regard $\delta=0.43$ as unrealistic for anyone except drivers and use a modest $\delta=0.10$ instead:
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+couples $n$ & $5$ & $20$ & $100$ & $1000$\\
+\midrule
+believe they settled, $\varphi_n(0.10)$ & $67.8\%$ & $80.2\%$ & $95.7\%$ & $>99.99\%$\\
+Chebyshev lower bound & --- & --- & $75.5\%$ & $97.5\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The values of $\varphi_n$ are Monte Carlo estimates; for $n=100$ a normal approximation gives $95.7\%$ as well.
+
+\section{The Battle of the Sexes Is an Accounting Identity}
+
+\begin{corollary}[Both sexes settled]\label{cor:both}
+Suppose $|\M|=|\W|$, everyone is matched, and women marry up by $h$ on average. Then men marry down by exactly $h$ on average, and with self-enhancement $\delta$ the average perceived hypergamy is $h-\delta$ for women and $-h-\delta$ for men. If $\delta>|h|$, both sexes believe on average that they married down.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:noether}(3), $\sum_\W\Delta_w=-\sum_\M\Delta_m$; divide by $|\W|=|\M|$ and subtract $\delta$.
+\end{proof}
+
+\noindent Corollary~\ref{cor:both} explains why the discourse never resolves. Each side can field a representative sample of people who sincerely report that they settled, and each sample is correct about how it feels and wrong about the arithmetic.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth, height=5.4cm,
+  ybar, bar width=7pt, ymin=-0.2, ymax=0.12,
+  symbolic x coords={m1,w1,m2,w2,m3,w3,m4,w4},
+  xticklabels={$m_1$,$w_1$,$m_2$,$w_2$,$m_3$,$w_3$,$m_4$,$w_4$}, xtick=data,
+  ylabel={hypergamy}, axis x line=bottom, axis y line=left,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  yticklabel style={/pgf/number format/fixed},
+  legend style={font=\footnotesize,draw=none,at={(0.5,1.02)},anchor=south,legend columns=2},legend cell align=left,
+  enlarge x limits=0.08]
+  \addplot[fill=blue!35,draw=blue!60!black] coordinates {(m1,0.08) (w1,-0.08) (m2,-0.06) (w2,0.06) (m3,0.03) (w3,-0.03) (m4,-0.05) (w4,0.05)};
+  \addlegendentry{true $\Delta_i$ (sums to $0$)}
+  \addplot[fill=red!35,draw=red!60!black] coordinates {(m1,-0.02) (w1,-0.18) (m2,-0.16) (w2,-0.04) (m3,-0.07) (w3,-0.13) (m4,-0.15) (w4,-0.05)};
+  \addlegendentry{perceived $\tilde\Delta_i$ with $\delta=0.10$ (sums to $-0.8$)}
+\end{axis}
+\end{tikzpicture}
+\caption{The four couples of Figure~\ref{fig:assort}. True hypergamy cancels within every couple. Perceived hypergamy is shifted down by $\delta$ for everyone, and all eight people believe they married down, including the four who married up.}
+\label{fig:bars}
+\end{figure}
+
+\begin{remark}[Empirics]
+Female educational hypergamy has reversed in much of the world: women are now more often the more educated partner \cite{esteve2016}. By Theorem~\ref{thm:noether}, men are therefore marrying up by exactly the same amount on that dimension. We note that this result has not generated a comparable volume of online content.
+\end{remark}
+
+\begin{remark}[Singles]
+A single person is self-partnered, $\Delta_i=0$, and is the only agent in the model who does not believe they married down, since they perceive their partner with the same generosity as themselves.
+\end{remark}
+
+\section{Conclusion}
+
+Every marriage is two marriages, one of which goes up and one of which goes down by the same amount. Summed over a market, hypergamy is identically zero, under any matching and regardless of who has the status. When people agree on who is a catch, the only stable outcome is that everyone marries their own rank, and when people think a little too well of themselves, that outcome is experienced by nearly all of them as settling. The policy implications are limited. Raising everyone's status leaves every $\Delta_i$ unchanged, and lowering everyone's vanity works but has no known delivery mechanism. This paper joins the companion papers on height \cite{edgar2026a}, body count \cite{edgar2026b} and situationships \cite{edgar2026c}.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{alicke1985} M.~D. Alicke. Global self-evaluation as determined by the desirability and controllability of trait adjectives. \emph{Journal of Personality and Social Psychology}, 49(6):1621--1630, 1985.
+\bibitem{becker1973} G.~S. Becker. A theory of marriage: Part I. \emph{Journal of Political Economy}, 81(4):813--846, 1973.
+\bibitem{edgar2026a} J.~Edgar. On the hyperinflation of self-reported height on dating platforms. Working Paper No.\ $6'0''$, 2026.
+\bibitem{edgar2026b} J.~Edgar. On the conservation of body count. Working Paper No.\ $\sqrt2$, 2026.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{epley2008} N.~Epley and E.~Whitchurch. Mirror, mirror on the wall: Enhancement in self-recognition. \emph{Personality and Social Psychology Bulletin}, 34(9):1159--1170, 2008.
+\bibitem{esteve2016} A.~Esteve, C.~R. Schwartz, J.~Van Bavel, I.~Permanyer, M.~Klesment, and J.~Garc\'ia-Rom\'an. The end of hypergamy: Global trends and implications. \emph{Population and Development Review}, 42(4), 2016.
+\bibitem{gale1962} D.~Gale and L.~S. Shapley. College admissions and the stability of marriage. \emph{American Mathematical Monthly}, 69(1):9--15, 1962.
+\bibitem{noether1918} E.~Noether. Invariante Variationsprobleme. \emph{Nachrichten von der Gesellschaft der Wissenschaften zu G\"ottingen, Mathematisch-Physikalische Klasse}, 1918.
+\bibitem{roth1990} A.~E. Roth and M.~A.~O. Sotomayor. \emph{Two-Sided Matching: A Study in Game-Theoretic Modeling and Analysis}. Cambridge University Press, 1990.
+\bibitem{svenson1981} O.~Svenson. Are we all less risky and more skillful than our fellow drivers? \emph{Acta Psychologica}, 47(2):143--148, 1981.
+\end{thebibliography}
+
+\end{document}
